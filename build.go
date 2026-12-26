@@ -30,7 +30,8 @@ type PageData struct {
 }
 
 type HomePageData struct {
-	Page PageData
+	Page  PageData
+	Posts []Post
 }
 
 type StaticPageData struct {
@@ -166,6 +167,7 @@ func (ctx *buildContext) buildHome() error {
 			Site:  ctx.site,
 			Title: "Home",
 		},
+		Posts: ctx.posts,
 	}
 
 	return ctx.writeRendered(path, func(w io.Writer) error {
